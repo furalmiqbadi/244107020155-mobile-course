@@ -2,14 +2,11 @@
 
 ## Baseline
 
-Profiling dilakukan pada level widget test karena DevTools Performance tidak
-bisa direkam otomatis di lingkungan tugas ini. Metrik yang dipakai: jumlah
-widget yang dibangun ulang saat satu state berubah, dan jumlah baris yang
-dibangun untuk daftar panjang.
+Profiling memakai widget test untuk menghitung rebuild serta Flutter DevTools dan VM timeline untuk mengukur frame pada Pixel 6a.
 
 | Skenario | Sebelum | Sesudah |
 | --- | --- | --- |
-| Toggle "Force offline" | Seluruh `NotesPage` + semua `NoteTile` ikut dibangun ulang | Hanya `_OfflineSwitch` yang dibangun ulang |
+| Toggle "Force offline" | 9 rebuild `NoteTile` | 0 rebuild `NoteTile` |
 | Ganti tema gelap | `MaterialApp` ikut dibangun ulang saat `AsyncLoading` → `AsyncData` | Rebuild hanya saat nilai `bool` tema berubah |
 | Daftar 200 catatan | `ListView.builder` membangun < 20 baris | Tetap < 20 baris, ditambah `RepaintBoundary` per baris |
 
@@ -46,6 +43,4 @@ flutter run --profile
 # cari frame merah/kuning di Flame Chart
 ```
 
-Langkah ini tidak menghasilkan screenshot di repo karena perekaman DevTools
-butuh interaksi manual. Yang disimpan adalah bukti test yang bisa dijalankan
-ulang.
+Hasil aktual, screenshot Frame Analysis, dan profil alokasi ada di [laporan performa](performance-report.md).

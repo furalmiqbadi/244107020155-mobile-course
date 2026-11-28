@@ -49,21 +49,29 @@ flutter run --profile           # profiling manual di DevTools
 dart format .                   # rapikan format
 ```
 
-Catatan: folder ini snapshot kode. Jalankan dari project kerja agar platform
-Android tersedia.
+Untuk menguji snapshot, salin folder Week 11 ke lokasi sementara dan tambahkan `android/`, `pubspec.yaml`, `pubspec.lock`, dan `analysis_options.yaml` dari `app/`.
 
 ## Hasil mesin
 
 ```
 flutter analyze
-No issues found! (ran in 8.8s)
+No issues found!
 
 flutter test
-00:03 +25: All tests passed!
+00:19 +25: All tests passed!
 
 dart format --output=none --set-exit-if-changed .
 Formatted 38 files (0 changed)
 ```
+
+## Checklist Week 11
+
+- [x] Verifikasi baseline dengan tes rebuild dan build profile.
+- [x] Ukur ulang dengan skenario yang sama. UI frame 2,29 → 2,00 ms dan rebuild NoteTile 9 → 0. Waktu raster naik pada pengukuran emulator.
+- [x] Bandingkan profil alokasi setelah lima kali buka detail dan kembali.
+- [x] Analisis bersih, 25 tes lulus, dan empat jawaban refleksi.
+- [x] Simpan [grafik sebelum](screenshots/before-profile.png), [grafik sesudah](screenshots/after-profile.png), dan tampilan aplikasi.
+- [ ] Screenshot Flame Chart detail. Bukti visual saat ini memakai Frame Analysis.
 
 ## Refleksi
 
