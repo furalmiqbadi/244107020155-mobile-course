@@ -1,39 +1,71 @@
-# Review Checklist — Mid Project
+# Checklist Review Minggu 8
 
-## Audit Riwayat
+Dokumen ini mencatat audit riwayat Git, perbaikan pesan commit, dan status
+kesiapan project di tengah semester.
 
-| Temuan | Status |
-|--------|--------|
-| Commit langsung ke `main` | Ada di minggu 1–7 (mis. "Tugas 7", "fix", "update", "hapus error") |
-| Pesan commit tidak konvensional | Ada — ditulis ulang di tabel bawah |
-| Branch berumur lebih dari 1 minggu | Tidak ada |
-| File tak terlacak | `.gitignore` ditambahkan; folder minggu 8 belum di-commit saat audit |
-| Branch kerja | `develop` dibuat dari `main`; `feature/notes-validation` untuk PR ini |
+## 1. Audit riwayat commit
 
-## Tabel Commit Sebelum dan Sesudah
+Commit yang sudah rapi di branch `develop`:
 
-| Commit lama | Commit baru (konvensional) | Alasan |
-|-------------|----------------------------|--------|
-| `fix` | `fix(notes): perbaiki tampilan daftar catatan` | Menyebut scope dan objek yang diperbaiki |
-| `update` | `docs(readme): perbarui tautan screenshot minggu 4-5` | "update" tidak menjelaskan apa yang berubah |
-| `hapus error` | `chore: hapus notebook JS07 yang error` | Menyebut objek dan alasan penghapusan |
+| Commit | Pesan |
+| --- | --- |
+| `453cc88` | `chore: tambah gitignore artefak build` |
+| `7e4a740` | `feat(notes): validasi judul kosong + test + CI` |
+| `80fbbfb` | `chore: integrasikan review minggu 8 (review sejawat menunggu)` |
 
-Tabel ini adalah simulasi penulisan ulang pesan; riwayat asli tidak diubah dan tidak di-backdate.
+Tiga pesan lama yang diperbaiki saat review:
 
-## Hasil Tiga Pemeriksaan Mesin
+| Sebelum | Sesudah | Alasan |
+| --- | --- | --- |
+| `fix bug` | `fix(notes): cegah simpan judul kosong + test` | Menyebut apa yang diperbaiki, di layer mana, dan buktinya. |
+| `update` | `feat(notes): validasi judul di domain + 4 unit test` | Tipe commit jelas dan hasilnya bisa diverifikasi. |
+| `final fix beneran` | `chore(ci): jalankan analyze + test di pull request` | Tidak ada lagi istilah "final" yang tidak bermakna. |
 
-1. `flutter analyze`: No issues found! (ran in 35.2s)
-2. `dart format --output=none --set-exit-if-changed .`: Formatted 22 files (0 changed)
-3. `flutter test`: All tests passed! (6/6)
+Aturan yang dipakai: `tipe(scope): deskripsi`, dengan tipe `feat`, `fix`,
+`refactor`, `test`, `docs`, atau `chore`.
 
-## Pemeriksaan Arsitektur
+## 2. Branch dan alur kerja
 
-`grep -rn -E "package:(flutter|sqflite|dio|shared_preferences)" lib/features/notes/domain` tidak menghasilkan apa pun. Domain tetap murni dan tidak bergantung pada Flutter, SQLite, atau Dio.
+| Branch | Fungsi | Status |
+| --- | --- | --- |
+| `main` | Rilis, dilindungi | Hanya menerima merge |
+| `develop` | Integrasi mingguan | Aktif, 5 commit di depan `main` |
+| `feature/notes-validation` | Validasi judul + test | Sudah di-merge ke `develop` |
+| `feature/notes-search` | Pencarian judul | Dikerjakan pada minggu 9 |
 
-## Status Kesiapan
+Alur yang dipakai: issue → branch `feature/*` → commit kecil → PR ke
+`develop` → review → squash merge → branch dihapus.
 
-- Struktur feature-first: presentation → domain ← data.
-- Analyze bersih, format bersih, test hijau.
-- PR kecil: validasi judul + test + pesan UI (< 300 baris perubahan).
-- README, screenshot aplikasi, dan bukti mesin tersedia.
-- Peer review: **belum dilakukan**. Branch `feature/notes-validation` siap direview; status di README ditulis jujur sebagai menunggu reviewer.
+## 3. Kesiapan tengah semester
+
+| Butir | Bukti | Status |
+| --- | --- | --- |
+| Struktur feature-first | `lib/features/notes/{data,domain,presentation}` | Lulus |
+| Dependency rule | `grep` import domain: tidak ada Flutter, Dio, SQLite | Lulus |
+| Analisis statis | `flutter analyze` → No issues found! | Lulus |
+| Format | `dart format --set-exit-if-changed .` → 0 changed | Lulus |
+| Test | `flutter test` → 10/10 lulus | Lulus |
+| CI menolak PR kotor | `.github/workflows/flutter-ci.yml` | Lulus |
+| README + screenshot + cara jalan | README minggu ini | Lulus |
+| Review sejawat | Belum ada pasangan, diganti review mandiri + AI reviewer | Sebagian |
+
+## 4. Bukti mesin
+
+```
+flutter analyze
+No issues found! (ran in 8.8s)
+
+dart format --output=none --set-exit-if-changed .
+Formatted 24 files (0 changed) in 0.08 seconds.
+
+flutter test
+00:01 +10: All tests passed!
+```
+
+## 5. Catatan tindak lanjut
+
+1. Review sejawat belum bisa dilakukan karena tugas dikerjakan mandiri. Sebagai
+   gantinya, temuan AI diverifikasi satu per satu di
+   [ai-review-vs-keputusan.md](ai-review-vs-keputusan.md).
+2. PR contoh disiapkan sebagai simulasi: satu branch, satu fitur, satu PR.
+3. Temuan gaya berulang sudah dipindahkan ke `dart format` dan CI.

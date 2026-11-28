@@ -1,6 +1,7 @@
 import '../../../../core/failures.dart';
 import '../entities/note.dart';
 import '../repositories/note_repository.dart';
+import 'validate_note_title.dart';
 
 // fungsi simpan satu catatan dengan aturan judul wajib diisi
 class AddNote {
@@ -11,13 +12,10 @@ class AddNote {
     required String title,
     String body = '',
   }) {
-    final trimmedTitle = title.trim();
-    if (trimmedTitle.isEmpty) {
-      return Future.value((
-        note: null,
-        failure: const LocalFailure('Judul tidak boleh kosong.'),
-      ));
+    final error = const ValidateNoteTitle()(title);
+    if (error != null) {
+      return Future.value((note: null, failure: LocalFailure(error)));
     }
-    return _repository.addNote(title: trimmedTitle, body: body.trim());
+    return _repository.addNote(title: title.trim(), body: body.trim());
   }
 }

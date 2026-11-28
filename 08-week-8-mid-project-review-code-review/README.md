@@ -1,79 +1,93 @@
 # Week 8 — Mid Project Review & Code Review
-File: [main](lib/main.dart)
 
-Review paruh semester untuk project notes (lanjutan Minggu 7). Aplikasi berjalan identik dengan akhir Minggu 7; tidak ada fitur baru yang dipaksakan.
+File: [notes_page](lib/features/notes/presentation/pages/notes_page.dart) | [validate_note_title](lib/features/notes/domain/usecases/validate_note_title.dart) | [add_note](lib/features/notes/domain/usecases/add_note.dart)
+
+Project catatan offline direview di tengah semester: riwayat Git dirapikan, aturan judul dipindah ke domain, dan tiga pemeriksaan mesin dibuat hijau sebelum PR diminta review.
 
 # Tugas utama
-File: [add_note](lib/features/notes/domain/usecases/add_note.dart) | [notes_page](lib/features/notes/presentation/pages/notes_page.dart)
-<img src="screenshots/app.png" alt="app" style="max-width: 500px; width: 100%;"/>
-<img src="screenshots/validation.png" alt="validasi-judul" style="max-width: 500px; width: 100%;"/>
+<img src="screenshots/notes.png" alt="daftar-catatan" style="max-width: 300px; width: 100%;"/>
 
-Validasi judul kosong dipindah ke use case `AddNote`. UI menampilkan pesan "Judul tidak boleh kosong." dan repository tidak dipanggil untuk judul kosong.
+Halaman daftar catatan dengan badge sinkronisasi, tombol sync, dan validasi judul saat menambah catatan.
 
-## Kode bawaan codelab
-- Template commit konvensional, alur branch `main`/`develop`/`feature/*`, dan template PR dari modul Minggu 8.
-- Template workflow CI (`actions/checkout`, `subosito/flutter-action`, analyze, test) dari modul.
-- Checklist review (kebenaran, arsitektur, test, keterbacaan).
+## Status paruh semester
 
-## Kode sendiri (tugas)
-- Validasi judul + trim di `AddNote`, pesan error di UI, dan test `add_note_test.dart`.
-- Audit riwayat git, tabel commit sebelum/sesudah, serta keputusan review AI di folder `docs/`.
+| Aspek | Status |
+| --- | --- |
+| Struktur | Feature-first: `notes/{data,domain,presentation}` |
+| State | Riverpod `AsyncNotifier`, error jadi `AsyncError` |
+| Navigasi | GoRouter `StatefulShellRoute` (Catatan, Cache, Setting) |
+| Penyimpanan | SQLite lokal + flag `dirty` untuk antrean sync |
+| Jaringan | Dio terpusat + cache-first untuk daftar posts |
+| Analisis | `flutter analyze` bersih |
+| Test | 10 test lulus, tanpa database atau HTTP sungguhan |
+| CI | `.github/workflows/flutter-ci.yml` menolak PR kotor |
 
-## Status Paruh Semester
+## Peta issue dan PR
 
-| Item | Status |
-|------|--------|
-| Branch develop | Ada (lokal) |
-| Branch feature/notes-validation | Siap PR lokal, **menunggu reviewer** |
-| Peer review | Belum dilakukan (user mencari reviewer) |
-| CI analyze + format + test | Aktif di `.github/workflows/flutter-ci.yml` |
+Repo memakai alur `main` → `develop` → `feature/*`. Branch nyata yang ada:
 
-## Hasil Mesin
+| Branch | Isi | Status |
+| --- | --- | --- |
+| `develop` | Integrasi mingguan | 5 commit di depan `main` |
+| `feature/notes-validation` | Validasi judul + test + CI | Sudah masuk `develop` |
+| `feature/notes-search` | Pencarian judul | Dikerjakan minggu 9 |
 
-1. `flutter analyze`: No issues found! (ran in 35.2s)
-2. `dart format --output=none --set-exit-if-changed .`: Formatted 22 files (0 changed)
-3. `flutter test`: All tests passed! (6/6)
-4. `grep -rn -E "package:(flutter|sqflite|dio|shared_preferences)" lib/features/notes/domain`: tidak ada hasil (domain bersih)
+Issue dicatat sebagai rencana kerja, bukan nomor palsu. Contoh isi issue:
+"pengguna bisa menyimpan catatan tanpa judul" → branch `feature/notes-validation`
+→ PR dengan judul `feat(notes): validasi judul kosong + test` → merge ke
+`develop`.
 
-## Cara Menjalankan
+## Review yang dilakukan
+
+1. [Checklist review](docs/review-checklist.md): audit commit, tabel pesan
+   sebelum/sesudah, dan status kesiapan.
+2. [AI review vs keputusan](docs/ai-review-vs-keputusan.md): 5 temuan AI, 2
+   diterima, 3 ditolak dengan alasan.
+
+Review sejawat dengan pasangan belum terlaksana karena tugas mandiri. Perannya
+diganti review mandiri, lalu temuan AI diverifikasi dengan `grep` dan test.
+
+## Cara menjalankan
+
 ```bash
-flutter pub get      # ambil dependency
-flutter run -d emulator-5554   # jalankan di emulator
-flutter analyze      # cek error/warning
-dart format .        # rapikan format
-flutter test         # unit + widget test
+flutter pub get                  # unduh dependency
+flutter analyze                  # cek error, warning, info
+dart format --output=none --set-exit-if-changed .   # pastikan format rapi
+flutter test                     # unit + widget test
+flutter run -d emulator-5554     # jalankan di emulator
 ```
-Catatan: folder ini snapshot kode. Jalankan dari project kerja `notes_app` agar platform Android tersedia.
 
----
+Catatan: folder ini snapshot kode (`lib/`, `test/`, `docs/`, `screenshots/`).
+Jalankan dari project kerja agar folder `android/` tersedia.
 
-# AI Prompt Challenge
-Folder: [Dokumentasi AI](docs/)
+## Hasil mesin
 
-Prompt yang dipakai:
-> Review PR Flutter ini sebagai senior Flutter dev.
-> Konteks: feature-first Clean Architecture (presentation -> domain <- data), Riverpod, GoRouter, SQLite + Dio.
-> Fokus: kebenaran, arsitektur, dan test. Abaikan style.
-> Berikan 5 temuan teratas + level (blocker/saran) + alasan + usulan potongan kode perbaikan.
+```
+flutter analyze
+No issues found! (ran in 8.8s)
 
-Hasil lengkap dan keputusan ada di [ai-review-vs-keputusan.md](docs/ai-review-vs-keputusan.md).
+dart format --output=none --set-exit-if-changed .
+Formatted 24 files (0 changed) in 0.08 seconds.
 
-### Perbandingan Review
-| Aspek | Review tanpa menjalankan | Review bertanggung jawab |
-|-------|--------------------------|--------------------------|
-| Bukti | Hanya membaca diff | Checkout, jalankan app, jalankan test |
-| Bug null/edge case | Mudah lolos | Terbuktikan lewat test/manual |
-| Keputusan | LGTM asal | Approve atau request changes beralasan |
+flutter test
+00:01 +10: All tests passed!
+```
 
-## Prompt penguatan konsep
-Gunakan request changes untuk blocker kebenaran, keamanan, dan pelanggaran dependency rule. Gunakan saran untuk gaya yang bisa diotomatisasi formatter/CI.
+## Refleksi
 
-# Refleksi
-1. Apa beda LGTM buta dengan approve yang bertanggung jawab? Apa risikonya bagi tim?
-   LGTM buta hanya melihat judul PR. Approve yang bertanggung jawab menjalankan aplikasi, membaca diff, dan memastikan test membuktikan perilaku. Risikonya bug lolos ke production dan review kehilangan fungsi.
-2. Kapan komentar wajib request changes, dan kapan cukup saran?
-   Request changes untuk blocker kebenaran, keamanan, atau pelanggaran dependency rule. Saran untuk gaya yang bisa diotomatisasi formatter/CI agar debat gaya tidak menghabiskan waktu review.
-3. Bagian mana dari review AI yang ditolak atau disederhanakan, dan mengapa?
-   Usulan use case per CRUD sebaris ditolak karena over-engineering untuk satu fitur kecil. Validasi judul diterima karena terbukti lewat test dan memperkuat aturan domain.
-4. Satu hal konkret yang diperbaiki setelah review? Apa dampaknya?
-   Validasi judul dipindah dari UI ke AddNote. Aturan bisnis terpusat, bisa diuji tanpa widget, dan repository tidak dipanggil untuk input tidak valid.
+1. **Beda LGTM buta dengan approve yang bertanggung jawab?**
+   LGTM buta hanya melihat PR "kelihatan rapi". Approve yang bertanggung jawab
+   berarti reviewer menjalankan test, membaca jalur error, dan berani menolak
+   saran yang melanggar arsitektur. Risikonya nyata: bug masuk ke `develop`
+   dan baru ketahuan saat demo.
+2. **Kapan komentar wajib request changes?**
+   Saat ada bug yang bisa direproduksi, pelanggaran dependency rule, atau
+   test yang tidak menguji perilaku. Saran gaya cukup sebagai komentar biasa
+   karena sudah ditangani formatter dan CI.
+3. **Bagian review AI yang ditolak atau disederhanakan?**
+   Usulan `RegExp` untuk judul dan `Future.wait` pada sync ditolak karena
+   menambah kompleksitas tanpa masalah yang terbukti. Tudingan bug pada dialog
+   juga salah setelah alur `showDialog` dibaca.
+4. **Satu perbaikan konkret setelah review?**
+   Validasi judul dipindah ke `ValidateNoteTitle`. Efeknya dialog dan use case
+   memakai aturan yang sama, dan aturan itu bisa diuji tanpa widget.
