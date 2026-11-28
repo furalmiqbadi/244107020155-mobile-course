@@ -7,7 +7,7 @@ Pipeline otomatis dengan GitHub Actions untuk memeriksa format, analisis statis,
 # Tugas utama
 ![actions-ci](screenshots/actions-ci.png)
 
-*(Catatan: ambil screenshot tab GitHub Actions setelah push ke `main`/`develop` dan simpan sebagai `screenshots/actions-ci.png`.)*
+[Flutter CI #13](https://github.com/furalmiqbadi/244107020155-mobile-course/actions/runs/46170130014) berhasil pada branch `develop` untuk commit `a1484b718fc25d0fab3f680dd7f4b78b9a7c236c`. Job `verify` mengunggah `android-builds`.
 
 ## Alur pipeline
 
@@ -49,6 +49,15 @@ flutter build appbundle --release
 ```
 
 Detail versioning, pemeriksaan, dan risiko keamanan ada di [laporan CI/CD](docs/ci-cd-report.md).
+
+## Checklist Week 13
+
+1. **Selamat datang** — Gunakan proyek Flutter Offline Notes yang sudah memiliki test.
+2. **Memahami CI/CD dan alur kerja** — Push memicu pemeriksaan, build, lalu unggah artefak.
+3. **Membuat workflow CI Flutter** — Job `verify` menjalankan format, analyze, dan test.
+4. **Membangun dan menyimpan APK/AAB** — GitHub menyimpan keduanya di `android-builds`.
+5. **Versi, secrets, dan keamanan** — Versi build `1.1.0+13`, rencana beta `1.1.0+14`, dan risiko signing dicatat.
+6. **Menjalankan dan mengevaluasi pipeline** — Run #13 berstatus Success, commit dan screenshot tercatat, serta tiga refleksi dijawab.
 
 ## Refleksi
 

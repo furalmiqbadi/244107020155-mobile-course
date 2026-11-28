@@ -20,7 +20,7 @@ Workflow didefinisikan pada [.github/workflows/flutter-ci.yml](../../.github/wor
 
 - **Versi saat ini (`app/pubspec.yaml`)**: `1.1.0+13` (`versionName: 1.1.0`, `versionCode: 13`).
 - **Versi berikutnya**: `1.1.0+14` untuk kandidat rilis beta Week 14 (penambahan telemetry Crashlytics/Analytics).
-- Setiap rilis yang lolos CI ditautkan ke tag Git (misalnya `v1.1.0+13`) agar source, log pipeline, dan artefak dapat ditelusuri.
+- Tag `v1.1.0+13` menunjuk commit `a1484b7` yang lulus Flutter CI #13, sehingga source, run, dan artefak bisa ditelusuri.
 
 ## 3. Verifikasi lokal sebelum push
 
@@ -31,7 +31,13 @@ Workflow didefinisikan pada [.github/workflows/flutter-ci.yml](../../.github/wor
 | `flutter test --coverage` | Lulus (`+27: All tests passed!`) |
 | `flutter build appbundle --release` | Lulus (`app-release.aab`, `50.3MB`) |
 
-*(Catatan: Bukti run GitHub Actions, hash commit hasil push, dan screenshot artefak `android-builds` di tab Actions ditambahkan setelah repository di-push ke GitHub.)*
+## Bukti GitHub Actions
+
+- [Flutter CI #13](https://github.com/furalmiqbadi/244107020155-mobile-course/actions/runs/46170130014) sukses dalam 5 menit 39 detik pada commit `a1484b718fc25d0fab3f680dd7f4b78b9a7c236c` di `develop`.
+- [Job verify](https://github.com/furalmiqbadi/244107020155-mobile-course/actions/runs/46170130014/job/141056430023) lulus format, analisis, tes, build APK, build AAB, dan upload artefak. Jika tes mengembalikan exit code selain nol, step gagal dan langkah build normal dilewati.
+- [Screenshot Summary](../screenshots/actions-ci.png) memperlihatkan status Success, job, dan artefak `android-builds`.
+
+- ZIP `android-builds` sudah diunduh dan berisi `flutter-apk/app-release.apk` (53.334.905 byte) serta `bundle/release/app-release.aab` (52.723.413 byte). SHA-256 ZIP cocok dengan digest GitHub.
 
 ## 4. Risiko keamanan yang masih perlu ditangani
 
