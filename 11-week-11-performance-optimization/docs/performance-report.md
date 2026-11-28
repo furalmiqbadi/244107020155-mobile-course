@@ -96,7 +96,10 @@ Durasi dihitung dari pasangan event mulai/selesai pada VM timeline. Jumlah event
 - [DevTools sebelum](../screenshots/before-profile.png)
 - [DevTools sesudah](../screenshots/after-profile.png)
 
-Screenshot memakai **Flutter Frames dan Frame Analysis**. Panel Timeline Events terbuka, tetapi blok detail Flame Chart tidak terlihat pada rekaman ini.
+Dua screenshot grafik di atas memakai **Flutter Frames dan Frame Analysis**. Flame Chart di bawah memakai penampil Perfetto bawaan Flutter DevTools. Masing-masing menampilkan cuplikan enam frame pada posisi yang sama dari trace VM asli, dengan event build, layout, paint, dan raster. Angka pada tabel tetap dihitung dari trace lengkap.
+
+- [Flame Chart sebelum](../screenshots/before-flame-chart.png)
+- [Flame Chart sesudah](../screenshots/after-flame-chart.png)
 
 ## Pemeriksaan memori
 

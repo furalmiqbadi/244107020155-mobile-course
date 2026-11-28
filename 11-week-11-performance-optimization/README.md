@@ -71,7 +71,7 @@ Formatted 38 files (0 changed)
 - [x] Bandingkan profil alokasi setelah lima kali buka detail dan kembali.
 - [x] Analisis bersih, 25 tes lulus, dan empat jawaban refleksi.
 - [x] Simpan [grafik sebelum](screenshots/before-profile.png), [grafik sesudah](screenshots/after-profile.png), dan tampilan aplikasi.
-- [ ] Screenshot Flame Chart detail. Bukti visual saat ini memakai Frame Analysis.
+- [x] Screenshot Flame Chart detail pada jalur Flutter UI dan raster. [Sebelum](screenshots/before-flame-chart.png) dan [sesudah](screenshots/after-flame-chart.png).
 
 ## Refleksi
 
