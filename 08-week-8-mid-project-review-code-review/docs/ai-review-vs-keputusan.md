@@ -47,3 +47,18 @@ flutter test test/validate_note_title_test.dart
 Review sejawat dengan pasangan belum dilakukan. Sebagai gantinya, peran
 reviewer diambil oleh AI, lalu setiap temuan diverifikasi manual dengan
 `grep`, test, dan pembacaan kode.
+
+## Review AI lanjutan pada branch Week 8
+
+Prompt: periksa apakah alur judul kosong terbukti di UI, apakah snapshot lolos analisis pada SDK terpasang, dan apakah perubahan memerlukan aturan judul baru.
+
+Output awal:
+1. Kebenaran/tes: tes domain belum membuktikan tombol Simpan menampilkan error pada dialog. Tambahkan tes widget lewat alur pengguna.
+2. Build: tujuh import Material lama memunculkan diagnostik deprecation pada SDK terpasang. Ikuti import Material UI yang sudah dipakai aplikasi kumulatif.
+3. Saran opsional: perketat karakter judul dengan RegExp jika ada kebutuhan produk.
+
+| Temuan | Bukti | Keputusan |
+| --- | --- | --- |
+| Dialog belum punya tes widget | Awalnya tes hanya memeriksa validator, use case, dan NoteTile. Tes baru mengklik Simpan dan menemukan pesan error. Emulator menunjukkan pesan yang sama. | Terima. |
+| Analyze memunculkan 7 info | Sebelum edit: `deprecated_member_use` pada 7 import. Setelah edit: `No issues found!` dengan `--fatal-infos`. | Terima. |
+| RegExp untuk judul | Aturan saat ini menerima teks bebas sampai 80 karakter. Tidak ada kasus gagal yang membutuhkan pola tambahan. | Tolak. |

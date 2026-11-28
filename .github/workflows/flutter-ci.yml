@@ -54,3 +54,20 @@ jobs:
             app/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7
+
+  week8:
+    name: Week 8 format, analyze, and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 08-week-8-mid-project-review-code-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze --fatal-infos
+      - run: flutter test

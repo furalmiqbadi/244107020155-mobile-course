@@ -9,6 +9,8 @@ Project catatan offline direview di tengah semester: riwayat Git dirapikan, atur
 
 Halaman daftar catatan dengan badge sinkronisasi, tombol sync, dan validasi judul saat menambah catatan.
 
+![Dialog menolak judul kosong di Pixel 6a](screenshots/validation.png)
+
 ## Status paruh semester
 
 | Aspek | Status |
@@ -19,7 +21,7 @@ Halaman daftar catatan dengan badge sinkronisasi, tombol sync, dan validasi judu
 | Penyimpanan | SQLite lokal + flag `dirty` untuk antrean sync |
 | Jaringan | Dio terpusat + cache-first untuk daftar posts |
 | Analisis | `flutter analyze` bersih |
-| Test | 10 test lulus, tanpa database atau HTTP sungguhan |
+| Test | 12 test lulus, tanpa database atau HTTP sungguhan |
 | CI | `.github/workflows/flutter-ci.yml` menolak PR kotor |
 
 ## Peta issue dan PR
@@ -32,7 +34,7 @@ Repo memakai alur `main` → `develop` → `feature/*`. Branch nyata yang ada:
 | `feature/notes-validation` | Validasi judul + test + CI | Sudah masuk `develop` |
 | `feature/notes-search` | Pencarian judul | Dikerjakan minggu 9 |
 
-Issue dicatat sebagai rencana kerja, bukan nomor palsu. Contoh isi issue:
+Issue aktual untuk pengujian dialog: [#2](https://github.com/furalmiqbadi/244107020155-mobile-course/issues/2). Contoh alur yang didokumentasikan:
 "pengguna bisa menyimpan catatan tanpa judul" → branch `feature/notes-validation`
 → PR dengan judul `feat(notes): validasi judul kosong + test` → merge ke
 `develop`.
@@ -64,13 +66,13 @@ Jalankan dari project kerja agar folder `android/` tersedia.
 
 ```
 flutter analyze
-No issues found! (ran in 8.8s)
+No issues found! (ran in 8.0s)
 
 dart format --output=none --set-exit-if-changed .
-Formatted 24 files (0 changed) in 0.08 seconds.
+Formatted 25 files (0 changed) in 0.09 seconds.
 
 flutter test
-00:01 +10: All tests passed!
+00:09 +12: All tests passed!
 ```
 
 ## Refleksi
