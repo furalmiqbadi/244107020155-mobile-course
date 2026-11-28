@@ -10,6 +10,12 @@
 > jangan tambah dependency.
 > **Output:** kode + 3 test case + cara menguji.
 
+## Konteks proyek untuk prompt
+
+- UI membaca provider di `lib/features/notes/presentation/`.
+- Kontrak repository sudah menyediakan `fetchNotes()`; pencarian memakai daftar `Note` yang sudah dimuat.
+- Snapshot memakai Flutter, Riverpod 3, SQLite melalui sqflite, dan Dio. Perubahan import Material UI hanya untuk kompatibilitas SDK yang terpasang.
+
 ## Hasil generate awal
 
 AI mengusulkan `TextField` dengan `onChanged` yang langsung memfilter list di
@@ -28,17 +34,17 @@ domain, dan `contains` peka huruf besar/kecil.
 
 ## Verifikasi
 
-1. Unit test pertama dengan query `BELANJA` gagal:
+1. Pada salinan sementara snapshot Week 9, saya hapus kedua pemanggilan `toLowerCase()` dan menjalankan tes `BELANJA`. Hasilnya gagal:
 
 ```
 flutter test test/search_notes_test.dart
-Expected: ['Belanja']
+Expected: an object with length of <2>
   Actual: []
 ```
 
 2. Penyebabnya `contains` tanpa normalisasi. Perbaikan: `toLowerCase()` pada
    query dan judul, di dalam use case.
-3. Setelah perbaikan, 4 unit test dan 1 widget test lulus.
+3. Setelah normalisasi dipulihkan, 4 unit test pencarian lulus. Seluruh snapshot lulus 15 tes, termasuk tes widget pencarian.
 4. `grep -rn "import 'package:flutter" lib/features/notes/domain` tidak
    menemukan apa pun, jadi dependency rule tetap aman.
 
@@ -79,3 +85,20 @@ layer domain.
 AI berguna untuk mempercepat kerangka UI, tetapi keputusan arsitektur tetap
 manual. Satu-satunya halusinasi yang terbukti adalah asumsi bahwa `contains`
 sudah cukup; itu terbukti salah lewat test yang gagal.
+
+## AI Challenge lanjutan
+
+Prompt review: tinjau pencarian judul Flutter dengan arsitektur feature-first, Riverpod, SQLite, dan Dio. Beri tiga temuan beserta tingkat dan alasan, fokus pada kebenaran, arsitektur, dan tes.
+
+Output review:
+1. Wajib: pencarian perlu normalisasi huruf. Query `BELANJA` gagal dengan `contains` peka huruf.
+2. Saran: pindahkan operasi filter ke use case murni agar bisa diuji tanpa widget.
+3. Saran opsional: tambahkan pencarian fuzzy untuk menangani salah ketik.
+
+| File | Keputusan | Bukti |
+| --- | --- | --- |
+| `search_notes.dart` | Terima dengan refactor ke domain. | Query `BELANJA` mengembalikan 0 dari 2 hasil saat normalisasi dimatikan. Empat tes lulus setelah dipulihkan. |
+| `notes_providers.dart` | Terima state dan hasil filter lewat Riverpod. | Provider memanggil use case dan UI membaca hasilnya. |
+| `notes_page.dart` | Terima UI pencarian dan empty state. Tolak fuzzy search untuk tugas ini. | Tes widget membuktikan penyaringan dan empty state. Materi meminta pencarian judul sederhana dan tidak menetapkan pencocokan salah ketik. |
+
+Pemeriksaan import dengan `rg -n 'package:(flutter|material_ui|dio|sqflite)' lib/features/notes/domain` tidak menemukan kecocokan.

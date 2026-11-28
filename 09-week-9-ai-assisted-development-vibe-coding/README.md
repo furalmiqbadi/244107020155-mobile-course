@@ -5,6 +5,7 @@ File: [search_notes](lib/features/notes/domain/usecases/search_notes.dart) | [no
 Fitur pencarian judul catatan (tidak peduli huruf besar/kecil) dengan empty state terpisah. Logika filter ada di domain, UI hanya menampilkan.
 
 # Tugas utama
+<img src="screenshots/unfiltered.png" alt="query kosong menampilkan semua catatan" style="max-width: 300px; width: 100%;"/>
 <img src="screenshots/search.png" alt="search" style="max-width: 300px; width: 100%;"/>
 <img src="screenshots/empty-search.png" alt="empty-search" style="max-width: 300px; width: 100%;"/>
 
@@ -29,27 +30,37 @@ Detail lengkap ada di [AI log](docs/ai-log.md).
 
 ```bash
 flutter pub get                 # ambil dependency
-flutter analyze                 # cek error/warning
+flutter analyze --fatal-infos   # cek analisis statis
 flutter test                    # unit + widget test
 flutter run -d emulator-5554    # jalankan di emulator
-dart format .                   # rapikan format
+dart format lib test            # rapikan format
 ```
 
-Catatan: folder ini snapshot kode. Jalankan dari project kerja agar platform
-Android tersedia.
+Untuk menjalankan snapshot ini di Android, salin `app/android` ke salinan sementara folder Week 9 sebagai `android/`, lalu jalankan perintah Flutter dari salinan tersebut. Screenshot di atas diambil dari build snapshot itu.
 
 ## Hasil mesin
 
 ```
 flutter analyze
-No issues found! (ran in 8.7s)
+No issues found! (ran in 35.8s)
 
-dart format --output=none --set-exit-if-changed .
+dart format --output=none --set-exit-if-changed lib test
 Formatted 27 files (0 changed) in 0.09 seconds.
 
 flutter test
-00:06 +15: All tests passed!
+00:08 +15: All tests passed!
 ```
+
+## Checklist Week 9
+
+- [x] Praktikum 1. Simpan prompt lima slot dan konteks proyek di AI log.
+- [x] Praktikum 2. Verifikasi pencarian di layer domain dengan empat unit test dan satu widget test.
+- [x] Praktikum 3. Reproduksi tes merah pada salinan sementara, pulihkan normalisasi, dan jalankan tiga pemeriksaan akhir.
+- [x] Uji manual. Query kosong menampilkan daftar, `BELANJA` menemukan Belanja bulanan, dan `zzz` memunculkan empty state. Tiga screenshot berasal dari snapshot Week 9 di Pixel 6a.
+- [x] AI Challenge. Catat temuan yang diterima dan usulan yang ditolak beserta buktinya.
+- [x] Tugas dan refleksi. Dokumentasikan fitur, stack, hasil tes, dan jawaban refleksi.
+
+Stack: Flutter, Riverpod, SQLite, dan Dio.
 
 ## Refleksi
 
