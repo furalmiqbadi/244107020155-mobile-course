@@ -58,7 +58,7 @@ stream sukses, key kosong, dan stream gagal di tengah jalan.
 
 - Tes widget mengirim `Halo`. Fake menghasilkan dua potongan, `Jawaban ` dan `palsu`, yang tampil sebagai satu pesan.
 - Uji emulator dengan API key kosong menampilkan pesan konfigurasi saat tombol Kirim ditekan.
-- Respons dari Gemini langsung belum diverifikasi. Keluaran fake di atas berasal dari tes lokal.
+- Uji langsung di Pixel 6a mengirim prompt `test` dan menerima balasan berbahasa Indonesia dari Gemini. [Screenshot respons](../screenshots/ai-chat-live.png)
 
 ## Penyesuaian contoh materi
 

@@ -88,7 +88,7 @@ internet.
 - [x] Privasi dan fallback. `SecureApiKeyStore` menyimpan key di perangkat, dan banner memberi pesan ketika layanan gagal.
 - [x] Prompt, keluaran uji, mitigasi, dan empat jawaban refleksi.
 - [x] Analisis dan 23 tes lulus. Streaming dan error di tes memakai fake.
-- [ ] Verifikasi respons Gemini langsung. Perlu API key valid yang aksesnya aktif pada model Gemini 3.5 Flash-Lite.
+- [x] Verifikasi respons Gemini langsung di Pixel 6a. Pertanyaan uji menerima balasan. [Screenshot respons](screenshots/ai-chat-live.png)
 
 ## Refleksi
 
