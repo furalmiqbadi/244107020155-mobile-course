@@ -42,7 +42,7 @@ class GeminiAiClient implements AiClient {
 
   final Dio _dio;
 
-  static const _model = 'gemini-2.5-flash';
+  static const _model = 'gemini-3.5-flash-lite';
   static const _endpoint =
       'https://generativelanguage.googleapis.com/v1beta/models';
 
@@ -55,10 +55,13 @@ class GeminiAiClient implements AiClient {
     try {
       response = await _dio.post<ResponseBody>(
         '$_endpoint/$_model:streamGenerateContent',
-        queryParameters: {'alt': 'sse', 'key': apiKey},
+        queryParameters: {'alt': 'sse'},
         options: Options(
           responseType: ResponseType.stream,
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
         ),
         data: {
           'systemInstruction': {

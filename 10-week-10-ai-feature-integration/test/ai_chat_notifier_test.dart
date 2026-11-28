@@ -84,10 +84,7 @@ void main() {
   test('menyimpan pesan user dan error saat stream gagal', () async {
     final container = _container(
       key: 'kunci-uji',
-      client: FakeAiClient(
-        ['Halo'],
-        error: const AiFailure('Kuota AI habis.'),
-      ),
+      client: FakeAiClient(['Halo'], error: const AiFailure('Kuota AI habis.')),
     );
 
     await container.read(aiChatProvider.notifier).send('Halo');

@@ -16,7 +16,13 @@ final dioProvider = Provider<Dio>((ref) {
       headers: {'Accept': 'application/json'},
     ),
   );
-  dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: false));
+  dio.interceptors.add(
+    LogInterceptor(
+      requestHeader: false,
+      requestBody: false,
+      responseBody: false,
+    ),
+  );
   return dio;
 });
 

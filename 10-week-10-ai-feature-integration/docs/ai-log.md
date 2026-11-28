@@ -9,13 +9,12 @@ telepon, atau alamat. Jika tidak tahu, katakan tidak tahu.
 ```
 
 System prompt ini dikirim sebagai `systemInstruction`, bukan ditempel di pesan
-pengguna. Tujuannya agar batas bahasa dan privasi tidak bisa ditimpa oleh
-prompt user.
+pengguna. Tujuannya memberi model arahan bahasa dan privasi.
 
 ## User prompt contoh
 
 ```
-Ringkas catatan saya tentang persiapan UAS menjadi tiga poin.
+Beri tiga tips singkat untuk mempersiapkan UAS.
 ```
 
 ## Output awal yang diusulkan AI coding assistant
@@ -54,3 +53,15 @@ stream sukses, key kosong, dan stream gagal di tengah jalan.
 - Belum ada cache jawaban, jadi pertanyaan sama tetap memanggil API.
 - Streaming belum menangani putus koneksi di tengah jawaban; pesan parsial
   dibuang dan user melihat banner error.
+
+## Keluaran yang diverifikasi
+
+- Tes widget mengirim `Halo`. Fake menghasilkan dua potongan, `Jawaban ` dan `palsu`, yang tampil sebagai satu pesan.
+- Uji emulator dengan API key kosong menampilkan pesan konfigurasi saat tombol Kirim ditekan.
+- Respons dari Gemini langsung belum diverifikasi. Keluaran fake di atas berasal dari tes lokal.
+
+## Penyesuaian contoh materi
+
+- `GeminiAiClient` memakai Dio dan SSE untuk streaming.
+- Model yang dipakai adalah `gemini-3.5-flash-lite`, mengikuti rekomendasi migrasi Google.
+- API key dikirim melalui `x-goog-api-key`. Logging header dan body request dinonaktifkan untuk menjaga key dan teks chat.

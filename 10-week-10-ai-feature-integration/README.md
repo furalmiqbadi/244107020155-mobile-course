@@ -5,9 +5,9 @@ File: [ai_chat_page](lib/features/ai/presentation/pages/ai_chat_page.dart) | [ge
 Fitur chat AI dengan jawaban streaming dari Gemini. API key disimpan di secure storage, bukan di kode sumber, dan setiap kegagalan punya pesan yang bisa dibaca pengguna.
 
 # Tugas utama
-<img src="screenshots/ai-chat.png" alt="chat-ai" style="max-width: 300px; width: 100%;"/>
+<img src="screenshots/ai-chat.png" alt="Fallback chat AI saat API key belum diatur" style="max-width: 300px; width: 100%;"/>
 
-Tab **AI** berisi kolom tanya jawab. Jawaban muncul bertahap, ada indikator saat menunggu, dan peringatan privasi di tampilan awal.
+Screenshot Pixel 6a memperlihatkan fallback saat pengguna menekan **Kirim** tanpa API key. Tab **AI** berisi kolom tanya jawab. Jawaban muncul bertahap, ada indikator saat menunggu, dan peringatan privasi di tampilan awal.
 
 ## Cara mengatur API key
 
@@ -29,7 +29,7 @@ AiChatPage -> aiChatProvider -> GeminiAiClient (SSE) -> Gemini API
 1. UI hanya mengirim teks dan menampilkan state.
 2. `AiChatNotifier` membaca key, membuka stream, lalu menambahkan potongan
    jawaban ke pesan asisten.
-3. `GeminiAiClient` memanggil `streamGenerateContent?alt=sse`, dan
+3. `GeminiAiClient` memanggil `streamGenerateContent?alt=sse` dengan model `gemini-3.5-flash-lite`, dan
    `parseSseDelta` mengambil teks dari tiap baris `data:`.
 
 ## Penanganan error dan fallback
@@ -46,7 +46,7 @@ AiChatPage -> aiChatProvider -> GeminiAiClient (SSE) -> Gemini API
 
 | Risiko | Mitigasi |
 | --- | --- |
-| API key bocor | Secure storage, tidak ada key di kode, repo, atau screenshot |
+| API key bocor | Secure storage, key dikirim di header HTTPS, log header/body request dinonaktifkan |
 | Data pribadi terkirim | System prompt melarang, UI memberi peringatan, tidak ada kirim otomatis isi catatan |
 | Biaya melonjak | `maxOutputTokens: 512`, satu request per kirim, tanpa retry otomatis |
 | Layanan AI down | Banner error yang bisa ditutup, aplikasi tetap bisa dipakai offline |
@@ -61,26 +61,34 @@ Prompt, output awal, dan keputusan ada di [AI log](docs/ai-log.md).
 
 ```bash
 flutter pub get                 # ambil dependency termasuk secure storage
-flutter analyze                 # cek error/warning
+flutter analyze --fatal-infos   # cek analisis statis
 flutter test                    # 23 test, tanpa panggilan API sungguhan
 flutter run -d emulator-5554    # jalankan, lalu isi API key lewat ikon kunci
 ```
 
-Catatan: folder ini snapshot kode. Jalankan dari project kerja agar folder
-`android/` tersedia.
+Untuk menguji snapshot, salin folder Week 10 ke lokasi sementara dan tambahkan `android/`, `pubspec.yaml`, `pubspec.lock`, dan `analysis_options.yaml` dari `app/`. Jalankan perintah di atas dari salinan tersebut.
 
 ## Hasil mesin
 
 ```
 flutter analyze
-No issues found! (ran in 9.1s)
+No issues found!
 
 flutter test
-00:03 +23: All tests passed!
++23: All tests passed!
 ```
 
 Test memakai `FakeAiClient` dan `FakeKeyStore`, jadi tidak butuh API key atau
 internet.
+
+## Checklist Week 10
+
+- [x] Setup, service, dan layar chat. Ikuti pola materi dengan Dio dan Riverpod yang sudah digunakan proyek.
+- [x] Integrasi satu fitur. `streamAnswer` mengirim pertanyaan dan membaca jawaban Gemini bertahap.
+- [x] Privasi dan fallback. `SecureApiKeyStore` menyimpan key di perangkat, dan banner memberi pesan ketika layanan gagal.
+- [x] Prompt, keluaran uji, mitigasi, dan empat jawaban refleksi.
+- [x] Analisis dan 23 tes lulus. Streaming dan error di tes memakai fake.
+- [ ] Verifikasi respons Gemini langsung. Perlu API key valid yang aksesnya aktif pada model Gemini 3.5 Flash-Lite.
 
 ## Refleksi
 
