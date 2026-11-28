@@ -1,0 +1,81 @@
+# Week 11 — Optimasi Performa
+
+File: [notes_page](lib/features/notes/presentation/pages/notes_page.dart) | [performance_test](test/performance_test.dart) | [laporan performa](docs/performance-report.md)
+
+Empat optimasi kecil yang bisa dibuktikan: saklar offline tidak lagi membangun ulang daftar, tema memakai `select`, tiap baris dibungkus `RepaintBoundary`, dan widget statis memakai `const`.
+
+# Tugas utama
+<img src="screenshots/notes-optimized.png" alt="daftar-catatan" style="max-width: 300px; width: 100%;"/>
+
+Tampilan tidak berubah. Yang berubah adalah jumlah pekerjaan yang dilakukan Flutter saat state kecil berubah.
+
+## Temuan utama
+
+| Temuan | Dampak | Tindakan |
+| --- | --- | --- |
+| `NotesPage` membaca `forceOfflineProvider` | Toggle offline membangun ulang seluruh daftar | Saklar dipisah jadi `_OfflineSwitch` |
+| Tema dibaca sebagai `AsyncValue` | Rebuild saat loading → data | Ganti ke `select((v) => v.value ?? false)` |
+| Baris daftar repaint bersamaan | Badge dirty memicu repaint tetangga | `RepaintBoundary` per baris |
+| Widget statis tanpa `const` | Rebuild murah tapi sia-sia | Tambah `const` |
+
+## Bukti pengukuran
+
+```
+flutter test test/performance_test.dart
+00:01 +2: All tests passed!
+```
+
+Test pertama menghitung baris yang dibangun untuk 200 catatan: kurang dari 20.
+Test kedua mencatat rebuild lewat `debugPrintRebuildDirtyWidgets` saat saklar
+offline di-toggle: tidak ada `NoteTile` yang dibangun ulang.
+
+Test kedua pernah dibuat gagal dengan sengaja (mengembalikan
+`ref.watch(forceOfflineProvider)` di halaman), dan hasilnya merah. Artinya test
+ini benar-benar menjaga perilaku.
+
+## Yang sengaja dilewati
+
+Pagination, `CachedNetworkImage`, dan sync paralel tidak dipakai karena tidak
+ada bottleneck yang terbukti pada data lokal. Alasannya ditulis di
+[laporan performa](docs/performance-report.md).
+
+## Cara menjalankan
+
+```bash
+flutter pub get                 # ambil dependency
+flutter analyze                 # cek error/warning
+flutter test                    # 25 test, termasuk 2 test performa
+flutter run --profile           # profiling manual di DevTools
+dart format .                   # rapikan format
+```
+
+Catatan: folder ini snapshot kode. Jalankan dari project kerja agar platform
+Android tersedia.
+
+## Hasil mesin
+
+```
+flutter analyze
+No issues found! (ran in 8.8s)
+
+flutter test
+00:03 +25: All tests passed!
+
+dart format --output=none --set-exit-if-changed .
+Formatted 38 files (0 changed)
+```
+
+## Refleksi
+
+1. **Optimasi mana yang paling berdampak?**
+   Memisahkan `_OfflineSwitch`. Sebelumnya satu toggle menyentuh seluruh
+   halaman dan daftar; sekarang hanya satu widget kecil.
+2. **Bagaimana memastikan optimasi bekerja, bukan placebo?**
+   Dengan test yang mengukur rebuild, bukan dengan perasaan "terasa lebih
+   cepat". Test juga diverifikasi bisa gagal saat regresi dikembalikan.
+3. **Trade-off yang dihadapi?**
+   `_OfflineSwitch` menambah satu widget dan satu file-level class. `select`
+   menambah satu baris yang harus dipahami pembaca baru. Keduanya masih murah.
+4. **Kapan optimasi prematur harus dihindari?**
+   Saat belum ada bukti bottleneck. Pagination dan sync paralel ditolak karena
+   data masih kecil dan belum ada angka yang menunjukkan masalah.
