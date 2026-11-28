@@ -2,12 +2,14 @@
 
 File: [notes_page_test](test/notes_page_test.dart) | [ai_chat_notifier_test](test/ai_chat_notifier_test.dart) | [app_test](integration_test/app_test.dart)
 
-Tiga lapis pengujian: unit untuk aturan bisnis, widget untuk tampilan dan interaksi, integrasi untuk alur nyata di emulator. Semua memakai fake, jadi tidak butuh internet atau API key.
+Tiga lapis pengujian: unit untuk aturan bisnis, widget untuk tampilan dan interaksi, integrasi untuk alur nyata di emulator. Unit dan widget test memakai fake sesuai skenario. Tes integrasi membuka aplikasi di Android dan memakai SQLite lokal. Keduanya berjalan tanpa API key.
 
 # Tugas utama
-<img src="screenshots/testing.png" alt="daftar-catatan" style="max-width: 300px; width: 100%;"/>
+<img src="screenshots/testing.png" alt="Catatan uji Week 12 tampil setelah disimpan" style="max-width: 300px; width: 100%;"/>
 
-Aplikasi yang sama, sekarang dijaga 27 test. Alur tambah catatan diuji di perangkat sungguhan lewat `integration_test`.
+Alur tambah catatan dan penolakan judul kosong diuji lewat `integration_test` pada emulator Pixel 6a.
+
+Bukti uji manual dari build Week 12 di Pixel 6a: [judul valid tersimpan](screenshots/testing.png) dan [judul kosong ditolak](screenshots/validation.png).
 
 ## Pembagian jenis test
 
@@ -28,30 +30,37 @@ dipicu dengan server sungguhan. Detail skenario ada di
 
 ```bash
 flutter pub get                                             # dependency + integration_test
-flutter test                                                # 27 unit + widget test
+flutter test                                                # unit + widget test
 flutter test --coverage                                     # tambah laporan coverage
 flutter test integration_test/app_test.dart -d emulator-5554 # alur nyata di emulator
-flutter analyze                                             # cek statis
+flutter analyze --fatal-infos                               # cek statis
 ```
 
-Catatan: folder ini snapshot kode. Jalankan dari project kerja agar folder
-`android/` tersedia. Folder `integration_test/` ikut disertakan karena
-Flutter mewajibkan lokasi itu untuk pengujian integrasi.
+Untuk menguji snapshot, salin folder Week 12 ke lokasi sementara dan tambahkan `android/`, `pubspec.yaml`, `pubspec.lock`, dan `analysis_options.yaml` dari `app/`. Jalankan perintah di atas dari folder sementara.
 
 ## Hasil mesin
 
 ```
 flutter test
-00:05 +27: All tests passed!
+00:14 +28: All tests passed!
 
 flutter test integration_test/app_test.dart -d emulator-5554
-00:06 +2: All tests passed!
+00:07 +2: All tests passed!
 
 flutter analyze
-No issues found! (ran in 8.6s)
+No issues found!
 ```
 
-Coverage: 51.3% baris (294/573). Fokus pada perilaku, bukan angka.
+Coverage: 52,7% baris (302/573). Fokus pada perilaku, bukan angka.
+
+## Checklist Week 12
+
+- [x] Unit test validasi judul, nilai batas, pencarian, dan kegagalan sumber data.
+- [x] Fake repository menguji respons sukses dan error tanpa jaringan.
+- [x] Widget test mencakup tampilan awal, judul kosong, dan penyimpanan judul valid.
+- [x] Dua tes integrasi lulus di Pixel 6a, mencakup simpan judul valid dan penolakan judul kosong.
+- [x] Format bersih, analisis tanpa temuan, dan 28 tes unit/widget lulus.
+- [x] Refleksi dan temuan terbuka didokumentasikan di [laporan pengujian](docs/testing-report.md).
 
 ## Refleksi
 

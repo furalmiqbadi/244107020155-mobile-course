@@ -18,22 +18,27 @@
 | 12 | Chat fallback saat API key kosong | Widget | `test/ai_chat_widget_test.dart` | Lulus |
 | 13 | Tambah catatan lewat alur aplikasi nyata | Integrasi | `integration_test/app_test.dart` | Lulus |
 | 14 | Judul kosong ditolak di perangkat | Integrasi | `integration_test/app_test.dart` | Lulus |
+| 15 | Judul valid tersimpan dan tampil di daftar | Widget | `test/notes_page_test.dart` | Lulus |
+
+## Arrange, Act, Assert
+
+Tes simpan judul valid menyiapkan fake repository kosong, mengisi dialog dan menekan Simpan, lalu memeriksa dialog tertutup serta catatan muncul di daftar dan repository.
 
 ## Hasil eksekusi
 
 ```
 flutter test
-00:05 +27: All tests passed!
+00:14 +28: All tests passed!
 
 flutter test integration_test/app_test.dart -d emulator-5554
-00:06 +2: All tests passed!
+00:07 +2: All tests passed!
 ```
 
 ## Cakupan kode
 
 ```
 flutter test --coverage
-line coverage 51.3% (294/573)
+line coverage 52,7% (302/573)
 ```
 
 Angka ini bukan target. Bagian yang belum tercakup kebanyakan widget UI yang

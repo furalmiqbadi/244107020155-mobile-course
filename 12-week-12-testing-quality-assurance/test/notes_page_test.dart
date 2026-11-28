@@ -20,7 +20,17 @@ class FakeNotesRepository implements NoteRepository {
   Future<({Note? note, Failure? failure})> addNote({
     required String title,
     String body = '',
-  }) async => (note: null, failure: const LocalFailure('tidak dipakai'));
+  }) async {
+    final note = Note(
+      id: items.length + 1,
+      title: title,
+      body: body,
+      updatedAt: DateTime(2026, 11, 29),
+      dirty: true,
+    );
+    items.add(note);
+    return (note: note, failure: null);
+  }
 
   @override
   Future<void> deleteNote(int id) async {}
@@ -61,5 +71,26 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Judul tidak boleh kosong.'), findsOneWidget);
+  });
+
+  testWidgets('menampilkan catatan setelah judul valid disimpan', (
+    tester,
+  ) async {
+    final repo = FakeNotesRepository([]);
+    await tester.pumpWidget(_app(repo));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Tambah catatan'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Judul'),
+      'Catatan uji widget',
+    );
+    await tester.tap(find.text('Simpan (dirty=1)'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Catatan uji widget'), findsOneWidget);
+    expect(repo.items.single.title, 'Catatan uji widget');
   });
 }
