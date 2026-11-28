@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../widgets/note_tile.dart';
+import '../../domain/usecases/validate_note_title.dart';
 import '../providers/notes_providers.dart';
 import '../../../../../data/providers.dart';
 
@@ -220,8 +221,9 @@ class NotesPage extends ConsumerWidget {
               FilledButton(
                 onPressed: () async {
                   final title = titleCtrl.text.trim();
-                  if (title.isEmpty) {
-                    setState(() => error = 'Judul tidak boleh kosong.');
+                  final problem = const ValidateNoteTitle()(title);
+                  if (problem != null) {
+                    setState(() => error = problem);
                     return;
                   }
                   Navigator.pop(context);
