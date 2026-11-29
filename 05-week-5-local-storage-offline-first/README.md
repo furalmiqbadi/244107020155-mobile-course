@@ -6,7 +6,7 @@ File: [settings-page](lib/pages/settings_page.dart)
 
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
-<img src="screenshots/saat-offline.png" alt="tugas-utama" style="max-width: 500px; width: 100%;"/>
+<img src="screenshots/saat-offline.png" alt="tugas-utama" width="500"/>
 
 ---
 
@@ -40,9 +40,9 @@ Pilih SharedPreferences jika datanya nilai kecil primitif (misal: tema gelap/ter
 Pilih sqflite jika datanya koleksi 1000+ baris (misal: daftar catatan dari database) yang butuh query, update per-baris, dan antrean sync.
 
 ## Verification prompt
-![badge-sebelum-sync](screenshots/sebelum-sync.png)
-![badge-sesudah-sync](screenshots/sesudah-sync.png)
-![sync-saat-offline](screenshots/sync-saat-offline.png)
+<img src="screenshots/sebelum-sync.png" alt="badge-sebelum-sync" width="300"/>
+<img src="screenshots/sesudah-sync.png" alt="badge-sesudah-sync" width="300"/>
+<img src="screenshots/sync-saat-offline.png" alt="sync-saat-offline" width="300"/>
 
 # Tugas dan Refleksi
 Folder: [tugas](lib/)

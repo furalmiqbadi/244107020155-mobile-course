@@ -6,10 +6,10 @@ File: [dashboard-responsif](lib/dashboard-responsif.dart)
 
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
-<img src="screenshots/halaman-utama.png" alt="tugas-utama" style="max-width: 500px; width: 100%;"/>
-<img src="screenshots/mode-gelap.png" alt="mode-gelap" style="max-width: 500px; width: 100%;"/>
-<img src="screenshots/mode-terang.png" alt="mode-terang" style="max-width: 500px; width: 100%;"/>
-<img src="screenshots/responsif.png" alt="responsif" style="max-width: 500px; width: 100%;"/>
+<img src="screenshots/halaman-utama.png" alt="tugas-utama" width="500"/>
+<img src="screenshots/mode-gelap.png" alt="mode-gelap" width="500"/>
+<img src="screenshots/mode-terang.png" alt="mode-terang" width="500"/>
+<img src="screenshots/responsif.png" alt="responsif" width="500"/>
 
 ---
 
@@ -45,7 +45,7 @@ Pilih GridView.count jika dashboard berisi kartu seragam dalam jumlah dinamis (m
 Pilih LayoutBuilder + Column/Row jika dashboard memerlukan campuran widget (header profil + kartu nilai + tombol aksi), konten bervariasi panjangnya, atau prioritas aksesibilitas (font scaling) menjadi penting.
 
 ## Verification prompt
-![verifikasi-prompt](screenshots/verifikasi-prompt.png)
+<img src="screenshots/verifikasi-prompt.png" alt="verifikasi-prompt" width="600"/>
 
 # Refleksi
 1. Apa perbedaan cara berpikir imperative dan declarative saat membangun UI?

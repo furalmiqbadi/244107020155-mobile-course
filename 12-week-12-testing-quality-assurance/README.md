@@ -5,7 +5,7 @@ File: [notes_page_test](test/notes_page_test.dart) | [ai_chat_notifier_test](tes
 Tiga lapis pengujian: unit untuk aturan bisnis, widget untuk tampilan dan interaksi, integrasi untuk alur nyata di emulator. Unit dan widget test memakai fake sesuai skenario. Tes integrasi membuka aplikasi di Android dan memakai SQLite lokal. Keduanya berjalan tanpa API key.
 
 # Tugas utama
-<img src="screenshots/testing.png" alt="Catatan uji Week 12 tampil setelah disimpan" style="max-width: 300px; width: 100%;"/>
+<img src="screenshots/testing.png" alt="Catatan uji Week 12 tampil setelah disimpan" width="300"/>
 
 Alur tambah catatan dan penolakan judul kosong diuji lewat `integration_test` pada emulator Pixel 6a.
 

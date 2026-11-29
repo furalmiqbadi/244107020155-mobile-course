@@ -5,7 +5,7 @@ File: [ai_chat_page](lib/features/ai/presentation/pages/ai_chat_page.dart) | [ge
 Fitur chat AI dengan jawaban streaming dari Gemini. API key disimpan di secure storage, bukan di kode sumber, dan setiap kegagalan punya pesan yang bisa dibaca pengguna.
 
 # Tugas utama
-<img src="screenshots/ai-chat.png" alt="Fallback chat AI saat API key belum diatur" style="max-width: 300px; width: 100%;"/>
+<img src="screenshots/ai-chat.png" alt="Fallback chat AI saat API key belum diatur" width="300"/>
 
 Screenshot Pixel 6a memperlihatkan fallback saat pengguna menekan **Kirim** tanpa API key. Tab **AI** berisi kolom tanya jawab. Jawaban muncul bertahap, ada indikator saat menunggu, dan peringatan privasi di tampilan awal.
 

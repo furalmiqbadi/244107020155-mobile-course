@@ -1,16 +1,16 @@
 # login-page
 File: [login-page](lib/pages/login_page.dart)
-![login](screenshots/login.png)
+<img src="screenshots/login.png" alt="login" width="300"/>
 
 # home-page
 File: [home-page](lib/pages/home_page.dart)
-![home](screenshots/home.png)
+<img src="screenshots/home.png" alt="home" width="300"/>
 
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
-<img src="screenshots/banner-notifikasi.png" alt="tugas-utama" style="max-width: 500px; width: 100%;"/>
-<img src="screenshots/lokal-notifikasi.png" alt="lokal-notifikasi" style="max-width: 500px; width: 100%;"/>
-<img src="screenshots/klik-banner.png" alt="klik-banner" style="max-width: 500px; width: 100%;"/>
+<img src="screenshots/banner-notifikasi.png" alt="tugas-utama" width="500"/>
+<img src="screenshots/lokal-notifikasi.png" alt="lokal-notifikasi" width="500"/>
+<img src="screenshots/klik-banner.png" alt="klik-banner" width="500"/>
 
 ---
 
@@ -40,7 +40,7 @@ Kirim notification + data jika pesan butuh banner sekaligus tujuan klik (misal: 
 Kirim token perangkat jika pesan bersifat personal (misal: nilai, tagihan), dan topik jika broadcast (misal: semua mahasiswa).
 
 ## Verification prompt
-![banner-notifikasi](screenshots/banner-notifikasi.png)
+<img src="screenshots/banner-notifikasi.png" alt="banner-notifikasi" width="300"/>
 
 ### Matriks pengujian tiga app state
 | State | Yang diharapkan | Cara uji |
