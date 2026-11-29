@@ -20,15 +20,15 @@ Kandidat beta Offline Notes memakai versi `1.1.0+14`. Kode berada di [app/](../a
 
 ### Instalasi dan sinkronisasi di HP tester
 
-<img src="screenshots/firebase-tester-launch.jpg" alt="Offline Notes dibuka di HP tester" width="280"/> <img src="screenshots/firebase-tester-sync.jpg" alt="Catatan uji berhasil tersinkron" width="280"/>
+<a href="screenshots/firebase-tester-launch.jpg"><img src="screenshots/firebase-tester-launch.jpg" alt="Offline Notes dibuka di HP tester" width="280"/></a> <a href="screenshots/firebase-tester-sync.jpg"><img src="screenshots/firebase-tester-sync.jpg" alt="Catatan uji berhasil tersinkron" width="280"/></a>
 
 ### App Distribution, Analytics, dan Crashlytics
 
-<img src="screenshots/firebase-tester-download.png" alt="Tester mengunduh build 1.1.0 (14)" width="600"/>
+<a href="screenshots/firebase-tester-download.png"><img src="screenshots/firebase-tester-download.png" alt="Tester mengunduh build 1.1.0 (14)" width="600"/></a>
 
-<img src="screenshots/firebase-debugview.png" alt="Event beta_feedback_sent di Analytics DebugView" width="600"/>
+<a href="screenshots/firebase-debugview.png"><img src="screenshots/firebase-debugview.png" alt="Event beta_feedback_sent di Analytics DebugView" width="600"/></a>
 
-<img src="screenshots/firebase-crashlytics.png" alt="Laporan beta_test_nonfatal di Crashlytics" width="600"/>
+<a href="screenshots/firebase-crashlytics.png"><img src="screenshots/firebase-crashlytics.png" alt="Laporan beta_test_nonfatal di Crashlytics" width="600"/></a>
 
 Bukti buka ulang aplikasi, detail catatan, dan hasil uji otomatis tersedia di [laporan rilis](docs/release-report.md).
 
