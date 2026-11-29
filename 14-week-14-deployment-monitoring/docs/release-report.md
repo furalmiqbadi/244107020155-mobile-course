@@ -40,9 +40,26 @@ SHA-256 APK `db114865700659abf0c062ee980f26ba189784d0d748ac4042d0065f9d4dd878`.
 - [Error non-fatal lokal](../screenshots/nonfatal-local.png)
 - [Flutter CI kandidat](https://github.com/furalmiqbadi/244107020155-mobile-course/actions/runs/46211773527) lulus format, analisis, tes, build APK/AAB, dan upload artefak. Workflow standar memakai flag beta default. Binary yang diuji pada emulator berasal dari build lokal dengan mode demo aktif.
 
+## Uji SDK Firebase
+
+Konfigurasi Android untuk `id.polinema.notes_app` dipasang secara lokal. Build APK release memakai `BETA_MONITORING=true` dan `BETA_FIREBASE=true`. Google Services dan Crashlytics Gradle aktif saat `google-services.json` tersedia.
+
+- Firebase Analytics menerima panggilan `beta_feedback_sent` di SDK. [Bukti emulator](../screenshots/firebase-analytics-sdk.png)
+- Firebase Crashlytics menerima panggilan `beta_test_nonfatal` di SDK. Aplikasi dibuka ulang agar SDK dapat mengirim laporan. [Bukti emulator](../screenshots/firebase-nonfatal-sdk.png)
+- Analytics DebugView menampilkan 12 event `beta_feedback_sent` dalam 30 menit terakhir. [Bukti dashboard](../screenshots/firebase-debugview.png)
+- Dashboard Crashlytics untuk Offline Notes Week 14 menampilkan issue non-fatal `beta_test_nonfatal` pada versi 1.1.0, dengan 1 event dari 1 pengguna. [Bukti dashboard](../screenshots/firebase-crashlytics.png)
+
 ## Keputusan rilis
 
-Tahan perluasan beta sampai upload dan instalasi tester terbukti, signing produksi siap, serta Analytics dan Crashlytics terverifikasi pada dashboard proyek uji. Jalur demonstrasi lokal membuktikan instalasi dan tindakan uji pada emulator. Play Internal Testing, Firebase App Distribution, dan dashboard cloud belum diverifikasi karena proyek dan akses tester belum tersedia pada workspace.
+Firebase App Distribution menampilkan rilis 1.1.0 (14) dengan badge Tests run. Pembaruan dashboard mencatat Invited 1, Accepted 1, Downloaded 1, dan Feedback 0. [Bukti unduhan tester](../screenshots/firebase-tester-download.png)
+
+Uji Random crawl mencatat empat run Passed dan satu Failed. Penyebab kegagalan belum diketahui. [Bukti uji otomatis](../screenshots/firebase-automated-tests.png)
+
+Offline Notes berhasil dibuka pada HP tester dan menampilkan halaman Catatan. [Bukti aplikasi dibuka](../screenshots/firebase-tester-launch.jpg)
+
+Tester berhasil membuat catatan Test dengan isi Test Week 14. Tester mengonfirmasi catatan tetap muncul setelah aplikasi ditutup dan dibuka kembali. Setelah sinkronisasi, daftar menampilkan **Semua tersinkron** dan halaman Detail Catatan menampilkan isi lengkap serta status **tersinkron**. [Bukti buka ulang](../screenshots/firebase-tester-note.jpg) · [Bukti sinkronisasi](../screenshots/firebase-tester-sync.jpg) · [Detail catatan](../screenshots/firebase-tester-note-detail.jpg)
+
+Tahan perluasan beta sampai signing produksi siap. Penyebab satu run uji otomatis yang gagal masih perlu diperiksa. Uji lokal di emulator dan laporan Analytics serta Crashlytics di dashboard proyek uji sudah terverifikasi. Play Internal Testing masih menunggu verifikasi.
 
 ## Penggunaan AI
 

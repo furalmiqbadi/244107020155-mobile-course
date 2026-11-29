@@ -36,7 +36,7 @@ flutter build apk --release --dart-define=BETA_MONITORING=true
 ## Sambungkan Firebase pada proyek uji
 
 1. Siapkan proyek Firebase dengan Google Analytics aktif dan daftarkan aplikasi Android `id.polinema.notes_app`.
-2. Dari `app/`, jalankan `firebase login` dan `flutterfire configure --platforms=android`. Pastikan konfigurasi native Android dan plugin Google Services serta Crashlytics terpasang.
+2. Simpan JSON khusus package Android tersebut sebagai `app/android/app/google-services.json`. Gradle mengaktifkan plugin Google Services dan Crashlytics saat file tersedia.
 3. Bangun ulang dengan `--dart-define=BETA_MONITORING=true --dart-define=BETA_FIREBASE=true`. Kedua flag adalah konfigurasi publik.
 4. Di **Setting**, jalankan dua tindakan uji. Periksa `beta_feedback_sent` pada Analytics DebugView dan `beta_test_nonfatal` pada Crashlytics. Luncurkan ulang bila laporan non-fatal masih menunggu pengiriman.
 5. Setelah pemeriksaan signing dan akses tester siap, distribusikan kandidat melalui Play Internal Testing atau Firebase App Distribution.
