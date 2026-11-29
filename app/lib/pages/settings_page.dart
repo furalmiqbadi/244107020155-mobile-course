@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../beta_monitoring.dart';
 import '../data/providers.dart';
 
 // pengaturan, toggle tema + waktu terakhir dibuka via SharedPreferences.
@@ -16,6 +17,18 @@ class SettingsPage extends ConsumerWidget {
       appBar: AppBar(title: const Text('Pengaturan')),
       body: ListView(
         children: [
+          if (betaMonitoring) ...[
+            const ListTile(title: Text('Monitoring beta Week 14')),
+            ListTile(
+              title: const Text('Catat event beta'),
+              onTap: () => _recordSignal(context, nonFatal: false),
+            ),
+            ListTile(
+              title: const Text('Catat error non-fatal'),
+              onTap: () => _recordSignal(context, nonFatal: true),
+            ),
+            const Divider(),
+          ],
           darkAsync.when(
             loading: () => const ListTile(
               title: Text('Tema gelap'),
@@ -51,4 +64,14 @@ class SettingsPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+// Tampilkan hasil pencatatan sinyal uji.
+Future<void> _recordSignal(
+  BuildContext context, {
+  required bool nonFatal,
+}) async {
+  final message = await recordBetaSignal(nonFatal: nonFatal);
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }

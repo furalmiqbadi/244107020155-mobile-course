@@ -9,7 +9,7 @@ void main() {
   testWidgets('pengguna menambah catatan lalu melihatnya di daftar', (
     tester,
   ) async {
-    app.main();
+    await app.main();
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Tambah catatan'));
@@ -24,7 +24,7 @@ void main() {
   });
 
   testWidgets('judul kosong ditolak dan pesan error muncul', (tester) async {
-    app.main();
+    await app.main();
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Tambah catatan'));
