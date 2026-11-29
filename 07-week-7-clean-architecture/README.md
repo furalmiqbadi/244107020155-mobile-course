@@ -3,8 +3,8 @@ File: notes-refactor
 
 # Tugas utama
 File: main
-<img src="screenshots/sebelum.png" alt="sebelum" style="max-width: 500px; width: 100%;"/>
-<img src="screenshots/sesudah.png" alt="sesudah" style="max-width: 500px; width: 100%;"/>
+<img src="screenshots/sebelum.png" alt="sebelum" width="500"/>
+<img src="screenshots/sesudah.png" alt="sesudah" width="500"/>
 
 ---
 
@@ -35,8 +35,8 @@ Pilih feature-first jika project memiliki banyak fitur yang berkembang dan mengu
 Pilih layer-first jika project kecil satu fitur dan mengutamakan kecepatan awal, dengan risiko berantakan saat fitur bertambah.
 
 ## Verification prompt
-![daftar-sebelum](screenshots/sebelum.png)
-![daftar-sesudah](screenshots/sesudah.png)
+<img src="screenshots/sebelum.png" alt="daftar-sebelum" width="300"/>
+<img src="screenshots/sesudah.png" alt="daftar-sesudah" width="300"/>
 
 Tampilan identik sebelum dan sesudah refactor. Yang berubah adalah struktur folder dan arah dependensi.
 
