@@ -3,8 +3,8 @@ File: notes-refactor
 
 # Tugas utama
 File: main
-<a href="screenshots/sebelum.png"><img src="screenshots/sebelum.png" alt="sebelum" width="500"/></a>
-<a href="screenshots/sesudah.png"><img src="screenshots/sesudah.png" alt="sesudah" width="500"/></a>
+<a href="screenshots/sebelum.png"><img src="screenshots/sebelum.png" alt="sebelum" width="300"/></a>
+<a href="screenshots/sesudah.png"><img src="screenshots/sesudah.png" alt="sesudah" width="300"/></a>
 
 ---
 
