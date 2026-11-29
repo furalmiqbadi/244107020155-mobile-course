@@ -7,8 +7,8 @@ File: [dashboard-responsif](lib/dashboard-responsif.dart)
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
 <a href="screenshots/halaman-utama.png"><img src="screenshots/halaman-utama.png" alt="tugas-utama" width="500"/></a>
-<a href="screenshots/mode-gelap.png"><img src="screenshots/mode-gelap.png" alt="mode-gelap" width="500"/></a>
-<a href="screenshots/mode-terang.png"><img src="screenshots/mode-terang.png" alt="mode-terang" width="500"/></a>
+<a href="screenshots/mode-gelap.png"><img src="screenshots/mode-gelap.png" alt="mode-gelap" width="300"/></a>
+<a href="screenshots/mode-terang.png"><img src="screenshots/mode-terang.png" alt="mode-terang" width="300"/></a>
 <a href="screenshots/responsif.png"><img src="screenshots/responsif.png" alt="responsif" width="500"/></a>
 
 ---
