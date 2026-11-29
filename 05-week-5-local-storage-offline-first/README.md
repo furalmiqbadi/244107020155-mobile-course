@@ -6,7 +6,7 @@ File: [settings-page](lib/pages/settings_page.dart)
 
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
-<a href="screenshots/saat-offline.png"><img src="screenshots/saat-offline.png" alt="tugas-utama" width="500"/></a>
+<a href="screenshots/saat-offline.png"><img src="screenshots/saat-offline.png" alt="tugas-utama" width="300"/></a>
 
 ---
 
