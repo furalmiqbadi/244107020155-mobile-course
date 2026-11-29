@@ -7,7 +7,7 @@ File: [dart-refresh](lib/dart-refresh.dart)
 
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
-<a href="screenshots/mini-assignment.png"><img src="screenshots/mini-assignment.png" alt="tugas-utama" width="500"/></a>
+<a href="screenshots/mini-assignment.png"><img src="screenshots/mini-assignment.png" alt="tugas-utama" width="300"/></a>
 
 ---
 
