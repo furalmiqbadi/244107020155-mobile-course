@@ -8,9 +8,9 @@ File: [home-page](lib/pages/home_page.dart)
 
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
-<a href="screenshots/banner-notifikasi.png"><img src="screenshots/banner-notifikasi.png" alt="tugas-utama" width="500"/></a>
-<a href="screenshots/lokal-notifikasi.png"><img src="screenshots/lokal-notifikasi.png" alt="lokal-notifikasi" width="500"/></a>
-<a href="screenshots/klik-banner.png"><img src="screenshots/klik-banner.png" alt="klik-banner" width="500"/></a>
+<a href="screenshots/banner-notifikasi.png"><img src="screenshots/banner-notifikasi.png" alt="tugas-utama" width="300"/></a>
+<a href="screenshots/lokal-notifikasi.png"><img src="screenshots/lokal-notifikasi.png" alt="lokal-notifikasi" width="300"/></a>
+<a href="screenshots/klik-banner.png"><img src="screenshots/klik-banner.png" alt="klik-banner" width="300"/></a>
 
 ---
 
