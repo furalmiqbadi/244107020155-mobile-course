@@ -44,9 +44,9 @@ Folder: [tugas](lib/)
    Ditambahkan dependency_overrides karena ada package yang tidak cocok dengan versi Flutter yang dipakai. Kemudian ListTile dipisahkan menjadi widget sendiri agar kode lebih rapi dan mudah dirawat.
 
 # Screenshot
-<img src="screenshots/todo-awal.png" alt="todo-awal" width="300"/>
-<img src="screenshots/loading.png" alt="loading" width="300"/>
-<img src="screenshots/sukses.png" alt="sukses" width="300"/>
-<img src="screenshots/error.png" alt="error" width="300"/>
-<img src="screenshots/hasil-tugas.png" alt="hasil-tugas" width="300"/>
-<img src="screenshots/analisis-test.png" alt="analisis-test" width="382"/>
+<a href="screenshots/todo-awal.png"><img src="screenshots/todo-awal.png" alt="todo-awal" width="300"/></a>
+<a href="screenshots/loading.png"><img src="screenshots/loading.png" alt="loading" width="300"/></a>
+<a href="screenshots/sukses.png"><img src="screenshots/sukses.png" alt="sukses" width="300"/></a>
+<a href="screenshots/error.png"><img src="screenshots/error.png" alt="error" width="300"/></a>
+<a href="screenshots/hasil-tugas.png"><img src="screenshots/hasil-tugas.png" alt="hasil-tugas" width="300"/></a>
+<a href="screenshots/analisis-test.png"><img src="screenshots/analisis-test.png" alt="analisis-test" width="382"/></a>
