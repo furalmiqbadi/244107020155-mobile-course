@@ -1,21 +1,21 @@
 # profil-app
 File: [profil-app](lib/main.dart)
-<img src="screenshots/profil-sederhana.png" alt="profil-app" width="500"/>
+<a href="screenshots/profil-sederhana.png"><img src="screenshots/profil-sederhana.png" alt="profil-app" width="500"/></a>
 
 # dart-refresh
 File: [dart-refresh](lib/dart-refresh.dart)
 
 # Tugas utama
 File: [tugas-utama](lib/main.dart)
-<img src="screenshots/mini-assignment.png" alt="tugas-utama" width="500"/>
+<a href="screenshots/mini-assignment.png"><img src="screenshots/mini-assignment.png" alt="tugas-utama" width="500"/></a>
 
 ---
 
 # Checklist Verifikasi
 - [x] flutter doctor tidak memiliki masalah yang menghambat target Android.
-<img src="screenshots/flutter-doctor.png" alt="flutter-doctor" width="600"/>
+<a href="screenshots/flutter-doctor.png"><img src="screenshots/flutter-doctor.png" alt="flutter-doctor" width="600"/></a>
 - [x] flutter devices mendeteksi emulator/perangkat fisik.
-<img src="screenshots/flutter-devices.png" alt="flutter-devices" width="600"/>
+<a href="screenshots/flutter-devices.png"><img src="screenshots/flutter-devices.png" alt="flutter-devices" width="600"/></a>
 - [x] Aplikasi berjalan dan UI default telah diganti dengan profil sederhana.
 - [x] Anda dapat menjelaskan perbedaan hot reload dan hot restart.
 - [x] Repository remote berisi source code, README, screenshot, dan riwayat commit.
@@ -23,7 +23,7 @@ File: [tugas-utama](lib/main.dart)
 ---
 
 # Mini Assignment
-<img src="screenshots/mini-assignment.png" alt="mini-assignment" width="300"/>
+<a href="screenshots/mini-assignment.png"><img src="screenshots/mini-assignment.png" alt="mini-assignment" width="300"/></a>
 ### Kendala
 Kendala ditemui yaitu pada konfigurasi Android Studio dimana supaya Flutter dapat digunakan untuk membuat aplikasi. Cara mengatasinya dengan memeriksa ulang SDK Manager dan memastikan Android SDK dan emulator terpasang, lalu menjalankan ulang flutter doctor sampai tidak ada masalah lagi.
 
