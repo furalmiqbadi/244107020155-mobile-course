@@ -5,9 +5,9 @@ File: [search_notes](lib/features/notes/domain/usecases/search_notes.dart) | [no
 Fitur pencarian judul catatan (tidak peduli huruf besar/kecil) dengan empty state terpisah. Logika filter ada di domain, UI hanya menampilkan.
 
 # Tugas utama
-<img src="screenshots/unfiltered.png" alt="query kosong menampilkan semua catatan" width="300"/>
-<img src="screenshots/search.png" alt="search" width="300"/>
-<img src="screenshots/empty-search.png" alt="empty-search" width="300"/>
+<a href="screenshots/unfiltered.png"><img src="screenshots/unfiltered.png" alt="query kosong menampilkan semua catatan" width="300"/></a>
+<a href="screenshots/search.png"><img src="screenshots/search.png" alt="search" width="300"/></a>
+<a href="screenshots/empty-search.png"><img src="screenshots/empty-search.png" alt="empty-search" width="300"/></a>
 
 Mengetik di kolom pencarian langsung menyaring daftar. Kalau tidak ada yang cocok, muncul pesan yang menyebut kata kunci.
 
