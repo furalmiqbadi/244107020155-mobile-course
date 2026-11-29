@@ -5,7 +5,7 @@ File: [notes_page](lib/features/notes/presentation/pages/notes_page.dart) | [per
 Empat optimasi kecil yang bisa dibuktikan: saklar offline tidak lagi membangun ulang daftar, tema memakai `select`, tiap baris dibungkus `RepaintBoundary`, dan widget statis memakai `const`.
 
 # Tugas utama
-<img src="screenshots/notes-optimized.png" alt="daftar-catatan" width="300"/>
+<a href="screenshots/notes-optimized.png"><img src="screenshots/notes-optimized.png" alt="daftar-catatan" width="300"/></a>
 
 Tampilan tidak berubah. Yang berubah adalah jumlah pekerjaan yang dilakukan Flutter saat state kecil berubah.
 
