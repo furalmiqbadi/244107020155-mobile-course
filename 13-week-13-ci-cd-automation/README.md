@@ -5,7 +5,7 @@ File: [flutter-ci.yml](../.github/workflows/flutter-ci.yml) | [pubspec.yaml](../
 Pipeline otomatis dengan GitHub Actions untuk memeriksa format, analisis statis, unit/widget test, lalu membangun APK dan AAB release di folder `app/`.
 
 # Tugas utama
-<img src="screenshots/actions-ci.png" alt="actions-ci" width="600"/>
+<a href="screenshots/actions-ci.png"><img src="screenshots/actions-ci.png" alt="actions-ci" width="600"/></a>
 
 [Flutter CI #13](https://github.com/furalmiqbadi/244107020155-mobile-course/actions/runs/46170130014) berhasil pada branch `develop` untuk commit `a1484b718fc25d0fab3f680dd7f4b78b9a7c236c`. Job `verify` mengunggah `android-builds`.
 
