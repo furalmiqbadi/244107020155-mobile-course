@@ -5,19 +5,19 @@ Aplikasi daftar data dari REST API menggunakan Dio terpusat, repository pattern,
 
 # Tugas utama
 File: [post_list_page](lib/pages/post_list_page.dart) | [paged_post_page](lib/pages/paged_post_page.dart)
-<img src="screenshots/online.png" alt="daftar-posts" width="300"/>
+<a href="screenshots/online.png"><img src="screenshots/online.png" alt="daftar-posts" width="300"/></a>
 
 Daftar posts tampil setelah loading, lengkap dengan pull-to-refresh dan Bottom Nav.
 
 ## State error + retry
 File: [network_errors](lib/data/network_errors.dart)
-<img src="screenshots/offline.png" alt="error-retry" width="300"/>
+<a href="screenshots/offline.png"><img src="screenshots/offline.png" alt="error-retry" width="300"/></a>
 
 Mmenampilkan pesan "Tidak dapat terhubung ke server" saat tidak ada internet beserta tombol coba lagi.
 
 ## Pagination (infinite scroll, 10 per halaman)
 File: [paged_posts](lib/data/paged_posts.dart) | [post_repository](lib/data/repositories/post_repository.dart)
-<img src="screenshots/infinite-scroll.png" alt="paged-scroll" width="300"/>
+<a href="screenshots/infinite-scroll.png"><img src="screenshots/infinite-scroll.png" alt="paged-scroll" width="300"/></a>
 
 Saat scroll mendekati bawah, halaman berikutnya dimuat otomatis. Ada guard agar request ganda tidak terjadi.
 
@@ -40,8 +40,8 @@ Folder: [Dokumentasi-AI](docs/)
 
 ## Verification prompt
 Bukti AI Challenge berjalan (Comments App): error saat offline dan sukses menampilkan comments.
-<img src="screenshots/ai-offline.png" alt="ai-comments-offline" width="300"/>
-<img src="screenshots/ai-online.png" alt="ai-comments-success" width="300"/>
+<a href="screenshots/ai-offline.png"><img src="screenshots/ai-offline.png" alt="ai-comments-offline" width="300"/></a>
+<a href="screenshots/ai-online.png"><img src="screenshots/ai-online.png" alt="ai-comments-success" width="300"/></a>
 
 ## Yang diperbaiki dari hasil AI
 1. Cast langsung (json['title']) menjadi cast defensif, karena API dapat mengirim null sehingga aplikasi crash.
