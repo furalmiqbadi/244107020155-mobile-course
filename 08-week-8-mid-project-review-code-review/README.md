@@ -5,11 +5,11 @@ File: [notes_page](lib/features/notes/presentation/pages/notes_page.dart) | [val
 Project catatan offline direview di tengah semester: riwayat Git dirapikan, aturan judul dipindah ke domain, dan tiga pemeriksaan mesin dibuat hijau sebelum PR diminta review.
 
 # Tugas utama
-<img src="screenshots/notes.png" alt="daftar-catatan" width="300"/>
+<a href="screenshots/notes.png"><img src="screenshots/notes.png" alt="daftar-catatan" width="300"/></a>
 
 Halaman daftar catatan dengan badge sinkronisasi, tombol sync, dan validasi judul saat menambah catatan.
 
-<img src="screenshots/validation.png" alt="Dialog menolak judul kosong di Pixel 6a" width="300"/>
+<a href="screenshots/validation.png"><img src="screenshots/validation.png" alt="Dialog menolak judul kosong di Pixel 6a" width="300"/></a>
 
 ## Status paruh semester
 
